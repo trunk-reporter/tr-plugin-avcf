@@ -228,8 +228,9 @@ public:
         if (!write_enabled_ && !mqtt_enabled_) return 0;
         if (call_info.filename.empty()) return 0;
 
-        // Filter: skip digital calls if analog_only is set
-        if (analog_only_ && !call_info.audio_type.empty() && call_info.audio_type != "analog")
+        // Filter: skip non-analog calls if analog_only is set;
+        // reject empty audio_type too — trunk-recorder may omit it for digital calls
+        if (analog_only_ && (call_info.audio_type.empty() || call_info.audio_type != "analog"))
             return 0;
 
         // Read the audio file
